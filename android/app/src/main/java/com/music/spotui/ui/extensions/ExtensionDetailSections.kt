@@ -222,7 +222,7 @@ private fun HeroAction(listing: ExtensionListing, issue: ExtensionIssues.Issue?,
             )
         listing.phase is ExtensionPhase.NotInstalled ->
             StorePill(
-                text = Lang.t("Needs a newer Spotishit"),
+                text = Lang.t("Needs a newer Cutiepy"),
                 primary = false,
                 enabled = false,
                 large = true,
@@ -353,7 +353,7 @@ internal fun PrivacySection(listing: ExtensionListing, onOpenDangerousMode: (Str
             text = when {
                 listing.kind == ExtensionKind.Apk -> Lang.t("Installed as a separate app.")
                 listing.kind == ExtensionKind.Dangerous ->
-                    Lang.t("Runs in Spotishit's process and can access app data and network directly.")
+                    Lang.t("Runs in Cutiepy's process and can access app data and network directly.")
                 privacy.anyHost && privacy.sites.isEmpty() -> Lang.t("It can contact any website.")
                 privacy.anyHost -> Lang.t("It can contact any website. It names these:")
                 privacy.sites.isEmpty() -> Lang.t("It doesn't contact any website.")

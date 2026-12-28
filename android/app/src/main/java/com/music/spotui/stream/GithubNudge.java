@@ -40,7 +40,7 @@ import java.util.Random;
  * on a launch that opens What's New.
  */
 public final class GithubNudge {
-    static final String URL = "https://github.com/obeliskbots";
+    static final String URL = "https://github.com/muuushfique/cutiepy";
     static final String DISCORD_URL = "https://discord.gg/x6yjKV4Ux9";
     static final String PREFS = "spotishit_github_nudge";
     static final int MIN_OPENS = 15;
@@ -193,7 +193,7 @@ public final class GithubNudge {
             }
             icon.setBackground(badge);
             head.addView(icon, new LinearLayout.LayoutParams(dp(40), dp(40)));
-            TextView title = text(discord ? "Join the community" : "Enjoying Spotishit?", 18, heavy, ThemeStore.map(TEXT));
+            TextView title = text(discord ? "Join the community" : "Enjoying Cutiepy?", 18, heavy, ThemeStore.map(TEXT));
             LinearLayout.LayoutParams titleSize = new LinearLayout.LayoutParams(0, -2, 1);
             titleSize.setMarginStart(dp(12));
             titleSize.setMarginEnd(dp(4));

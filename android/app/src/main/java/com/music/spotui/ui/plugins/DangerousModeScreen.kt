@@ -81,14 +81,14 @@ fun DangerousModeScreen(
                 )
                 PluginBody(
                     Lang.t(
-                        "Dangerous Mode runs the plugin inside Spotishit's process. " +
+                        "Dangerous Mode runs the plugin inside Cutiepy's process. " +
                             "The plugin is not separated by Android's app sandbox at that point.",
                     ),
                     Modifier.padding(top = 9.dp),
                 )
                 PluginBody(
                     Lang.t(
-                        "It can access Spotishit's data and network directly, including " +
+                        "It can access Cutiepy's data and network directly, including " +
                             "the current session and local library information.",
                     ),
                     Modifier.padding(top = 7.dp),
@@ -115,7 +115,7 @@ fun DangerousModeScreen(
                     PluginBody(Lang.t("Dangerous Mode is not available in this build."))
                     PluginMuted(
                         Lang.t(
-                            "Spotishit can still use the plugin in its normal sandbox " +
+                            "Cutiepy can still use the plugin in its normal sandbox " +
                                 "if the plugin supports it.",
                         ),
                         Modifier.padding(top = 4.dp),
@@ -230,7 +230,7 @@ fun DangerousModeScreen(
                     )
                     PluginMuted(
                         Lang.t(
-                            "Restart Spotishit to finish turning Dangerous Mode off. " +
+                            "Restart Cutiepy to finish turning Dangerous Mode off. " +
                                 "The plugin stays loaded until the process ends.",
                         ),
                         Modifier.padding(top = 4.dp),
@@ -278,7 +278,7 @@ fun DangerousModeScreen(
                 PluginMuted(
                     Lang.t(
                         "Turn off the plugin's Dangerous Mode here, or switch off " +
-                            "Allow Dangerous Mode for every plugin. Restart Spotishit " +
+                            "Allow Dangerous Mode for every plugin. Restart Cutiepy " +
                             "to unload plugin code that is already in memory. Removing " +
                             "the plugin also removes its access.",
                     ),

@@ -183,7 +183,7 @@ private fun Heading(modifier: Modifier) {
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(Lang.t("Bedtime"), color = Color.White, fontFamily = AppTitle, fontSize = 30.sp, fontWeight = FontWeight.Black, textAlign = TextAlign.Center)
         Text(
-            Lang.t("Spotishit works while you sleep"),
+            Lang.t("Cutiepy works while you sleep"),
             color = BrandMuted,
             fontSize = 14.sp,
             textAlign = TextAlign.Center,

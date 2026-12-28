@@ -324,7 +324,7 @@ internal class WidgetBinder(
     fun appButton(show: Boolean, color: Int = colors.icon) {
         visible(R.id.wgt_app, show)
         if (!show) return
-        icon(R.id.wgt_app, R.drawable.wgt_ic_note, color, 200, "Open Spotishit")
+        icon(R.id.wgt_app, R.drawable.wgt_ic_note, color, 200, "Open Cutiepy")
         click(R.id.wgt_app, open(WidgetLinks.KIND_HOME))
     }
 
@@ -370,7 +370,7 @@ internal class WidgetBinder(
         if (item != null) {
             return Feature(item.name, tr("Jump back in"), item, itemTap(item, 0, jump, "feature"))
         }
-        val line = if (model.signedIn) "Tap play to start listening" else "Open Spotishit to sign in"
+        val line = if (model.signedIn) "Tap play to start listening" else "Open Cutiepy to sign in"
         return Feature(tr("Start listening"), tr(line), null, if (model.signedIn && style.dj) djTap() else open(WidgetLinks.KIND_HOME))
     }
 }

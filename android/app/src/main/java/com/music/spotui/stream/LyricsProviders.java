@@ -559,7 +559,7 @@ public final class LyricsProviders {
         connection.setConnectTimeout(10_000);
         connection.setReadTimeout(15_000);
         connection.setInstanceFollowRedirects(false);
-        connection.setRequestProperty("User-Agent", "Spotishit/2.0 (https://github.com/obeliskbots/spotishit; obelisk.bots@gmail.com)");
+        connection.setRequestProperty("User-Agent", "Cutiepy/2.0 (https://github.com/muuushfique/cutiepy)");
         connection.setRequestProperty("Accept", "application/json, application/ttml+xml, text/plain");
         try {
             int code = connection.getResponseCode();

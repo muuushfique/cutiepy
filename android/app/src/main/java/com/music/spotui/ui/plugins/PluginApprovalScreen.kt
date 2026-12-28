@@ -73,7 +73,7 @@ fun PluginApprovalScreen(
                     PluginBody(
                         Lang.t(
                             "This plugin runs in its own Android sandbox. It talks to " +
-                                "Spotishit through the plugin service and can only do the " +
+                                "Cutiepy through the plugin service and can only do the " +
                                 "things listed below.",
                         ),
                     )
@@ -115,7 +115,7 @@ fun PluginApprovalScreen(
                     PluginMuted(
                         Lang.t(
                             "Approval is tied to this certificate. If the package is signed " +
-                                "with a different certificate, Spotishit revokes the approval " +
+                                "with a different certificate, Cutiepy revokes the approval " +
                                 "and asks again.",
                         ),
                         Modifier.padding(top = 8.dp),

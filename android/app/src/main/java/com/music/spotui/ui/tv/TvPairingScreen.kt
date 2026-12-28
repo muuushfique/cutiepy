@@ -202,7 +202,7 @@ fun TvPairingScreen(
                 Spacer(Modifier.height(8.dp))
                 PairingStep("2", "Scan the QR code with your phone camera.")
                 Spacer(Modifier.height(8.dp))
-                PairingStep("3", "Or enter this code in Settings › Spotishit TV:")
+                PairingStep("3", "Or enter this code in Settings › Cutiepy TV:")
                 Spacer(Modifier.height(12.dp))
                 PairingCodeDigits(session?.code)
                 Spacer(Modifier.height(12.dp))
@@ -285,12 +285,12 @@ internal fun TvBrandMark(modifier: Modifier = Modifier) {
     Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
         Image(
             painter = painterResource(id = R.mipmap.ic_launcher_foreground),
-            contentDescription = "Spotishit",
+            contentDescription = "Cutiepy",
             modifier = Modifier.size(54.dp),
         )
         Spacer(Modifier.width(4.dp))
         Text(
-            text = "Spotishit",
+            text = "Cutiepy",
             fontFamily = AppTitle,
             color = Color.White,
             fontSize = 24.sp,

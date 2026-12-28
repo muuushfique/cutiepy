@@ -129,7 +129,7 @@ internal class SignInProgress(
 internal fun SpotifySignInFlow(
     onSession: (spDc: String, spKey: String, progress: SignInProgress) -> Unit,
     title: String = "Connect Spotify",
-    subtitle: String = "Sign in to bring your playlists, likes and Home into Spotishit.",
+    subtitle: String = "Sign in to bring your playlists, likes and Home into Cutiepy.",
     badge: String? = null,
     signUpLabel: String = "Don't have an account? Sign up",
     onClose: (() -> Unit)? = null,

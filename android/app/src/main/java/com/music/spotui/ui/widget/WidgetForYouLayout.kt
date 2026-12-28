@@ -90,7 +90,7 @@ internal fun WidgetBinder.forYou() {
     val message = when {
         plan.pillRows > 0 -> null
         plan.coverRows > 0 || plan.nowPlaying -> null
-        !model.signedIn -> "Sign in to Spotishit to see your music here"
+        !model.signedIn -> "Sign in to Cutiepy to see your music here"
         else -> "Play some music and your picks show up here"
     }
     visible(R.id.wgt_pills, plan.pillRows > 0 || message != null)

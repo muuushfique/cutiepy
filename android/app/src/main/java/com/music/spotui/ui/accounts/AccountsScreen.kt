@@ -1235,7 +1235,7 @@ private fun RecommendSheet(visible: Boolean, needs: Int, onAdd: () -> Unit, onDo
                 Icon(Icons.Filled.Warning, null, tint = Color(0xFFFFC56B), modifier = Modifier.size(14.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(
-                    Lang.t("Spotishit recommends").uppercase(),
+                    Lang.t("Cutiepy recommends").uppercase(),
                     color = Color(0xFFFFC56B),
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Black,
@@ -1307,7 +1307,7 @@ private fun RemoveSheet(
                 )
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    Lang.t("Extensions stop using this account and Spotishit forgets its sign-in. You can add it again anytime."),
+                    Lang.t("Extensions stop using this account and Cutiepy forgets its sign-in. You can add it again anytime."),
                     color = BrandMuted,
                     fontSize = 14.sp,
                     textAlign = TextAlign.Center,

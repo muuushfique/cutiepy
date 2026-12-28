@@ -32,7 +32,7 @@ object PluginCapabilityCatalog {
         PluginCapabilityDescription(
             PluginContract.Capability.CAP_MEDIA_MATCH,
             "Finds tracks",
-            "Matches a Spotishit track to the plugin's catalog.",
+            "Matches a Cutiepy track to the plugin's catalog.",
         ),
         PluginCapabilityDescription(
             PluginContract.Capability.CAP_MEDIA_STREAM,
@@ -72,7 +72,7 @@ object PluginCapabilityCatalog {
         PluginCapabilityDescription(
             PluginContract.Capability.CAP_SETTINGS_SCHEMA,
             "Declares settings",
-            "Provides settings that Spotishit renders on the plugin's detail screen.",
+            "Provides settings that Cutiepy renders on the plugin's detail screen.",
         ),
         PluginCapabilityDescription(
             PluginContract.Capability.CAP_SETTINGS_ACTIVITY,
@@ -92,12 +92,12 @@ object PluginCapabilityCatalog {
         PluginCapabilityDescription(
             PluginContract.Capability.CAP_RADIO,
             "Live radio",
-            "Lists radio stations; Spotishit plays their live streams from the stations' own servers.",
+            "Lists radio stations; Cutiepy plays their live streams from the stations' own servers.",
         ),
         PluginCapabilityDescription(
             PluginContract.Capability.CAP_DANGEROUS_IN_PROCESS,
-            "Runs inside Spotishit",
-            "Requests in-process execution with access to Spotishit data and network.",
+            "Runs inside Cutiepy",
+            "Requests in-process execution with access to Cutiepy data and network.",
         ),
     )
 

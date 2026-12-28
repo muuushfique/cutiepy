@@ -368,7 +368,7 @@ fun ExtensionDebugScreen(
             item(key = "events_empty") {
                 EmptyNote(
                     Lang.t(
-                        "No events yet. Play a song, search, or open the extension's settings, and what happens between Spotishit and this extension shows up here.",
+                        "No events yet. Play a song, search, or open the extension's settings, and what happens between Cutiepy and this extension shows up here.",
                     ),
                 )
             }
@@ -536,7 +536,7 @@ private suspend fun reportText(context: Context, extensionId: String): String = 
     val version = runCatching {
         context.assets.open("spotishit-release").bufferedReader().use { it.readLine() }
     }.getOrNull() ?: "?"
-    val header = "Spotishit $version | Android ${android.os.Build.VERSION.RELEASE} | " +
+    val header = "Cutiepy $version | Android ${android.os.Build.VERSION.RELEASE} | " +
         "${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}"
     ExtensionDebug.writeReport(extensionId)
     val text = ExtensionDebug.report(extensionId, header)
@@ -547,7 +547,7 @@ private suspend fun shareReport(context: Context, extensionId: String) {
     val text = reportText(context, extensionId)
     val send = Intent(Intent.ACTION_SEND)
         .setType("text/plain")
-        .putExtra(Intent.EXTRA_SUBJECT, "Spotishit extension report: $extensionId")
+        .putExtra(Intent.EXTRA_SUBJECT, "Cutiepy extension report: $extensionId")
         .putExtra(Intent.EXTRA_TEXT, text)
     runCatching { context.startActivity(Intent.createChooser(send, Lang.t("Share report"))) }
         .onFailure { com.music.spotui.update.AppNotice.error(Lang.t("Couldn't open the share sheet")) }
@@ -555,5 +555,5 @@ private suspend fun shareReport(context: Context, extensionId: String) {
 
 private fun copyText(context: Context, text: String) {
     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager ?: return
-    clipboard.setPrimaryClip(ClipData.newPlainText("Spotishit extension debug", text))
+    clipboard.setPrimaryClip(ClipData.newPlainText("Cutiepy extension debug", text))
 }

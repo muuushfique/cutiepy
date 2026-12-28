@@ -56,7 +56,7 @@ import org.json.JSONObject;
  */
 public final class UpdateNotice {
     static final String FEED = "https://obeliskbots.us/spotishit/version.json";
-    static final String PAGE = "https://obeliskbots.us/spotishit";
+    static final String PAGE = "https://github.com/muuushfique/cutiepy/releases/latest";
     static final long PERIOD = 6L * 60L * 60L * 1000L;
     static final long REVEAL = 520L;
     static final long HIDE = 380L;

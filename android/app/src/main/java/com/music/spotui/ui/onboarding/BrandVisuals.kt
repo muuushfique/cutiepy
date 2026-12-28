@@ -215,7 +215,7 @@ internal fun DiscoBall(
         }
         Image(
             painter = painterResource(R.mipmap.ic_launcher_foreground),
-            contentDescription = "Spotishit",
+            contentDescription = "Cutiepy",
             modifier = Modifier
                 .size(size * 1.5f)
                 .graphicsLayer {

@@ -151,7 +151,7 @@ fun SpotuiProfileHub(
             .padding(bottom = 12.dp),
     ) {
         Text(
-            text = "Spotishit",
+            text = "Cutiepy",
             color = SettingsLook.Text,
             fontSize = 27.sp,
             fontWeight = FontWeight.Black,
@@ -168,7 +168,7 @@ fun SpotuiProfileHub(
             PanelRow("Appearance", "palette", TileColors.Appearance, onAppearance)
             TileDivider()
             PanelRow(
-                title = "Spotishit TV",
+                title = "Cutiepy TV",
                 icon = "tv",
                 colors = TileColors.Tv,
                 onClick = onTv,
@@ -221,7 +221,7 @@ fun SpotuiProfileHub(
             TileDivider()
             PanelRow("About", "about", TileColors.About, onAbout, value = version)
         }
-        SettingsFooter("Spotishit · Made by O.B.L.")
+        SettingsFooter("Cutiepy · Made by O.B.L.")
     }
     }
     }

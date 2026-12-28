@@ -234,7 +234,7 @@ internal fun TvSettingsScreen(
 
                 when (selectedCategory) {
                     TvSettingsCategory.PHONE_SYNC -> {
-                        Text("Spotishit Mobile Sync", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                        Text("Cutiepy Mobile Sync", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
                         val phone = pairedPhone
                         if (phone != null) {
                             val syncedAt = if (phone.lastSyncMs > 0L) {
@@ -267,7 +267,7 @@ internal fun TvSettingsScreen(
                                                 }
                                                 checkingPhone = false
                                                 statusBanner = if (ok) Lang.format("Connected to {}.", phone.phoneName) else
-                                                    Lang.format("{} did not answer. Open Spotishit on the phone and check that both are on the same Wi-Fi.", phone.phoneName)
+                                                    Lang.format("{} did not answer. Open Cutiepy on the phone and check that both are on the same Wi-Fi.", phone.phoneName)
                                             }
                                         },
                                     )
@@ -310,7 +310,7 @@ internal fun TvSettingsScreen(
                             }
                         } else {
                             Text(
-                                "Link Spotishit Mobile to automatically sync your Spotify session, extensions, playback order, theme colors, and stream downloaded songs straight from your phone.",
+                                "Link Cutiepy Mobile to automatically sync your Spotify session, extensions, playback order, theme colors, and stream downloaded songs straight from your phone.",
                                 color = ZiroTextSecondary,
                                 fontSize = 15.sp,
                             )
@@ -407,7 +407,7 @@ internal fun TvSettingsScreen(
                         }
                         TvInfoCard(
                             title = Lang.format("Active Theme: {}", Lang.t(themeName)),
-                            subtitle = "Synced from your Spotishit Mobile theme & Look preferences.",
+                            subtitle = "Synced from your Cutiepy Mobile theme & Look preferences.",
                         )
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             listOf(0, 1, 2, 4, 6, 8).forEach { roleIdx ->
@@ -515,7 +515,7 @@ internal fun TvSettingsScreen(
                         val signedIn = remember { SpotifySession.spDc(context).isNotBlank() }
                         TvInfoCard(
                             title = account.name.ifBlank { if (signedIn) "Signed in" else "Not signed in" },
-                            subtitle = account.email.ifBlank { if (signedIn) "Connected via Spotishit session" else "" },
+                            subtitle = account.email.ifBlank { if (signedIn) "Connected via Cutiepy session" else "" },
                         )
                         TvPillRow {
                             TvFocusPill(

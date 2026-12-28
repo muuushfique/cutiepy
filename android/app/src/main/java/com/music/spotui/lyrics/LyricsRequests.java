@@ -68,7 +68,7 @@ final class LyricsRequests {
         connection.setReadTimeout(15_000);
         connection.setInstanceFollowRedirects(false);
         connection.setRequestProperty(
-                "User-Agent", "Spotishit (https://github.com/obeliskbots/spotishit)");
+                "User-Agent", "Cutiepy (https://github.com/muuushfique/cutiepy)");
         connection.setRequestProperty("Accept", "application/json");
         if (clientKey != null) {
             connection.setRequestProperty("Authorization", "Bearer " + clientKey);

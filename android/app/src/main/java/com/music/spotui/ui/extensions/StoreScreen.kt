@@ -285,7 +285,7 @@ private fun headlineOf(listing: ExtensionListing): String = when {
     listing.lossless -> Lang.t("Play songs in lossless FLAC")
     "radio" in listing.id.lowercase() -> Lang.t("Live radio stations to play")
     ExtensionFeature.Lyrics in listing.features && ExtensionFeature.Play !in listing.features -> Lang.t("Synced lyrics for your songs")
-    ExtensionFeature.Look in listing.features -> Lang.t("A new look for Spotishit")
+    ExtensionFeature.Look in listing.features -> Lang.t("A new look for Cutiepy")
     ExtensionFeature.Download in listing.features && ExtensionFeature.Play !in listing.features -> Lang.t("Save songs to listen offline")
     else -> listing.tagline.ifBlank { listing.name }
 }

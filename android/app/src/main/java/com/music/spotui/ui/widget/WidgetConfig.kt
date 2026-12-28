@@ -130,7 +130,7 @@ object WidgetConfig {
      * buttons and content the user chose.
      */
     val LOOKS: List<Look> = listOf(
-        Look(LOOK_SPOTISHIT, "Spotishit", "The cover's colours, like Now Playing") {
+        Look(LOOK_SPOTISHIT, "Cutiepy", "The cover's colours, like Now Playing") {
             it.copy(look = LOOK_SPOTISHIT, theme = THEME_ALBUM, opacity = 96, corners = CORNERS_AUTO, art = ART_ROUNDED, glow = false, accent = 0)
         },
         Look(LOOK_GLASS, "Glass", "See-through, your wallpaper shows") {
@@ -142,7 +142,7 @@ object WidgetConfig {
         Look(LOOK_POSTER, "Poster", "The blurred cover behind everything") {
             it.copy(look = LOOK_POSTER, theme = THEME_ARTWORK, opacity = 60, corners = CORNERS_AUTO, art = ART_ROUNDED, glow = true, accent = 0)
         },
-        Look(LOOK_MIDNIGHT, "Midnight", "True black with Spotishit red") {
+        Look(LOOK_MIDNIGHT, "Midnight", "True black with Cutiepy red") {
             it.copy(look = LOOK_MIDNIGHT, theme = THEME_BLACK, opacity = 100, corners = CORNERS_AUTO, art = ART_ROUNDED, glow = false, accent = RED)
         },
         Look(LOOK_NEON, "Neon", "Black, a round cover and a bright glow") {
@@ -192,7 +192,7 @@ object WidgetConfig {
     private const val KEY_LIVE = "live"
 
     /** Theme names in the order of their constants, for the settings chips. */
-    val THEME_NAMES = listOf("Album colours", "Artwork", "Spotishit theme", "Wallpaper colours", "Dark", "Black", "Light", "See-through")
+    val THEME_NAMES = listOf("Album colours", "Artwork", "Cutiepy theme", "Wallpaper colours", "Dark", "Black", "Light", "See-through")
 
     /** Corner names in the order of their constants. */
     val CORNER_NAMES = listOf("Automatic", "Square", "Small", "Medium", "Large")

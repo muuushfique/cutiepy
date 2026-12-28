@@ -178,7 +178,7 @@ public final class LyricsImport {
             Song song = new Song(id, view.title(), duration);
             Activity activity = activity(view.getContext());
             if (!(activity instanceof ComponentActivity)) {
-                status(id, "Open the lyrics screen from Spotishit to import a file.");
+                status(id, "Open the lyrics screen from Cutiepy to import a file.");
                 return;
             }
             openPicker((ComponentActivity) activity, bridge, song);
@@ -306,7 +306,7 @@ public final class LyricsImport {
                 }
                 new AtomicFile(file).delete();
                 cache("", null);
-                status(id, "Removed your TTML. Spotishit is using its normal lyric sources again.");
+                status(id, "Removed your TTML. Cutiepy is using its normal lyric sources again.");
                 reload(bridge);
                 LyricsEmbed.refresh(context, id);
             } catch (Throwable error) {

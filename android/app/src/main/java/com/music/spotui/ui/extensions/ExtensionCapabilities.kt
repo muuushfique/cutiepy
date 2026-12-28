@@ -69,7 +69,7 @@ internal fun extensionCapabilities(listing: ExtensionListing): List<ExtensionCap
         out += ExtensionCapability(
             safe,
             "Plays songs when Spotify can't",
-            "Spotishit asks it for a song when the sources before it in your order have none.",
+            "Cutiepy asks it for a song when the sources before it in your order have none.",
             StoreGlyph.Play,
         )
     }
@@ -85,7 +85,7 @@ internal fun extensionCapabilities(listing: ExtensionListing): List<ExtensionCap
         out += ExtensionCapability(
             safe,
             "Saves songs to your music folder",
-            "Downloads go to Spotishit's music folder. It can't open other files on the phone.",
+            "Downloads go to Cutiepy's music folder. It can't open other files on the phone.",
             StoreGlyph.Download,
         )
     }
@@ -95,7 +95,7 @@ internal fun extensionCapabilities(listing: ExtensionListing): List<ExtensionCap
     if (ExtensionFeature.Look in listing.features) {
         out += ExtensionCapability(
             safe,
-            "Changes how Spotishit looks",
+            "Changes how Cutiepy looks",
             "Colours, tabs, text size and the Home layout. Turning it off restores your look.",
             StoreGlyph.Look,
         )
@@ -125,13 +125,13 @@ internal fun extensionCapabilities(listing: ExtensionListing): List<ExtensionCap
         ExtensionKind.Apk -> out += ExtensionCapability(
             caution,
             "Installed as a separate app",
-            "It runs outside Spotishit's sandbox with the permissions Android gave that app.",
+            "It runs outside Cutiepy's sandbox with the permissions Android gave that app.",
             StoreGlyph.Shield,
         )
         ExtensionKind.Dangerous -> out += ExtensionCapability(
             caution,
-            "Runs inside Spotishit",
-            "It has the same access as Spotishit: your library, settings, downloads and network.",
+            "Runs inside Cutiepy",
+            "It has the same access as Cutiepy: your library, settings, downloads and network.",
             StoreGlyph.Shield,
         )
     }
@@ -199,7 +199,7 @@ internal fun extensionCapabilities(listing: ExtensionListing): List<ExtensionCap
         ExtensionPublisherKind.Unverified -> out += ExtensionCapability(
             caution,
             "Not reviewed",
-            "From an unverified publisher. Spotishit has not checked what it does.",
+            "From an unverified publisher. Cutiepy has not checked what it does.",
             StoreGlyph.Shield,
         )
     }

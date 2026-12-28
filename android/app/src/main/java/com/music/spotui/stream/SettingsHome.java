@@ -716,12 +716,11 @@ public final class SettingsHome {
         page("About");
         String version = versionName();
         if (!version.isEmpty()) SettingsKit.row(content, null, "Version", version, false, () -> {});
-        linkRow("Website", "obeliskbots.us", "https://obeliskbots.us/");
-        linkRow("GitHub", "obeliskbots", "https://github.com/obeliskbots");
-        linkRow("Discord", "Join the community", GithubNudge.DISCORD_URL);
+        linkRow("GitHub", "muuushfique/cutiepy", "https://github.com/muuushfique/cutiepy");
+        linkRow("Releases", "Latest Cutiepy downloads", "https://github.com/muuushfique/cutiepy/releases/latest");
         SettingsKit.group(content);
         SettingsKit.row(content, null, "Share log", "", () -> DiagnosticLog.share(context));
-        SettingsKit.footer(content, "Made by O.B.L.");
+        SettingsKit.footer(content, "Cutiepy · Based on Spotishit (AGPL-3.0)");
     }
 
     private void linkRow(String title, String value, String address) {

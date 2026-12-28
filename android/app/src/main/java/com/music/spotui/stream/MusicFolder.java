@@ -92,8 +92,8 @@ public final class MusicFolder {
     }
 
     static String folder(Context context) {
-        String name = preferences(context).getString("folder", "Spotishit");
-        return "Music/" + (validFolder(name) ? name : "Spotishit") + "/";
+        String name = preferences(context).getString("folder", "Cutiepy");
+        return "Music/" + (validFolder(name) ? name : "Cutiepy") + "/";
     }
 
     static String extension(File source) {
@@ -206,7 +206,7 @@ public final class MusicFolder {
             return new Saved(file, uri, true);
         } catch (Exception error) {
             try { resolver.delete(uri, null, null); }
-            catch (Exception cleanup) { Log.w("SpotishitDownloads", "pending export cleanup failed " + cleanup.getClass().getSimpleName()); }
+            catch (Exception cleanup) { Log.w("CutiepyDownloads", "pending export cleanup failed " + cleanup.getClass().getSimpleName()); }
             throw error;
         }
     }
@@ -227,7 +227,7 @@ public final class MusicFolder {
             return new Saved(file, uri, true);
         } catch (Exception error) {
             try { PublicFiles.delete(context, uri); }
-            catch (Exception cleanup) { Log.w("SpotishitDownloads", "export cleanup failed " + cleanup.getClass().getSimpleName()); }
+            catch (Exception cleanup) { Log.w("CutiepyDownloads", "export cleanup failed " + cleanup.getClass().getSimpleName()); }
             throw error;
         }
     }
@@ -254,11 +254,11 @@ public final class MusicFolder {
             File[] roots = {context.getFilesDir(), context.getCacheDir(), context.getExternalFilesDir(null)};
             for (File root : roots) {
                 if (root != null && file.toPath().startsWith(root.getCanonicalFile().toPath())) {
-                    if (!file.delete()) { Log.w("SpotishitDownloads", "saved music retained; private copy cleanup failed"); }
+                    if (!file.delete()) { Log.w("CutiepyDownloads", "saved music retained; private copy cleanup failed"); }
                     return;
                 }
             }
-        } catch (Exception error) { Log.w("SpotishitDownloads", "saved music retained; old file cleanup failed " + error.getClass().getSimpleName()); }
+        } catch (Exception error) { Log.w("CutiepyDownloads", "saved music retained; old file cleanup failed " + error.getClass().getSimpleName()); }
     }
 
     /** Removes [previous], a song's earlier file, after its new one was saved in the chosen folder. */
@@ -481,7 +481,7 @@ public final class MusicFolder {
     private static void discard(DownloadMetadata.Prepared prepared, File origin) {
         if (prepared == null || prepared.file == null || prepared.file.equals(origin)) { return; }
         if (prepared.file.exists() && !prepared.file.delete()) {
-            Log.w("SpotishitDownloads", "temporary tagged copy could not be deleted");
+            Log.w("CutiepyDownloads", "temporary tagged copy could not be deleted");
         }
     }
 
@@ -644,7 +644,7 @@ public final class MusicFolder {
             }
             return canonical;
         } catch (Exception error) {
-            Log.w("SpotishitDownloads", "saved music kept as it was; in-place update failed " + error.getClass().getSimpleName());
+            Log.w("CutiepyDownloads", "saved music kept as it was; in-place update failed " + error.getClass().getSimpleName());
             return null;
         } finally {
             discard(prepared, canonical);
@@ -681,7 +681,7 @@ public final class MusicFolder {
                 replaceInPlace(context, song, canonical, source, prepared, false);
                 removeOwned(context, source, canonical);
                 DownloadRecognition.refresh(context);
-                Log.i("SpotishitDownloads", "saved music replaced in place primary path=" + canonical + " bytes=" + canonical.length());
+                Log.i("CutiepyDownloads", "saved music replaced in place primary path=" + canonical + " bytes=" + canonical.length());
                 return canonical;
             }
             // A download again replaces the saved file whatever the two qualities are.
@@ -695,7 +695,7 @@ public final class MusicFolder {
                     index(context, song, canonical);
                     removeOwned(context, source, canonical);
                     DownloadRecognition.refresh(context);
-                    Log.i("SpotishitDownloads", "kept existing saved music instead of lower/equal quality duplicate path=" + canonical);
+                    Log.i("CutiepyDownloads", "kept existing saved music instead of lower/equal quality duplicate path=" + canonical);
                     return canonical;
                 }
             }
@@ -715,11 +715,11 @@ public final class MusicFolder {
             }
             removeOwned(context, source, saved.file);
             DownloadRecognition.refresh(context);
-            Log.i("SpotishitDownloads", "saved music primary path=" + saved.file + " bytes=" + saved.file.length()
+            Log.i("CutiepyDownloads", "saved music primary path=" + saved.file + " bytes=" + saved.file.length()
                     + " sourceRemoved=" + !source.exists() + " reused=" + !saved.created + " tagged=" + prepared.tagged());
             return saved.file;
         } catch (Exception error) {
-            Log.w("SpotishitDownloads", "music folder save failed; source retained " + error.getClass().getSimpleName(), error);
+            Log.w("CutiepyDownloads", "music folder save failed; source retained " + error.getClass().getSimpleName(), error);
             if (saved != null && saved.created) {
                 try { PublicFiles.delete(context, saved.uri); }
                 catch (Exception ignored) { }
@@ -739,9 +739,9 @@ public final class MusicFolder {
                     if (local == null || !local.isFile()) { return null; }
                     index(context, song, local);
                     removeOwned(context, previous, local);
-                    MAIN.post(() -> Lang.toast(context, "Saved in Spotishit instead", Toast.LENGTH_LONG).show());
+                    MAIN.post(() -> Lang.toast(context, "Saved in Cutiepy instead", Toast.LENGTH_LONG).show());
                     return local;
-                } catch (Exception fallbackError) { Log.w("SpotishitDownloads", "private save also failed; source retained " + fallbackError.getClass().getSimpleName()); }
+                } catch (Exception fallbackError) { Log.w("CutiepyDownloads", "private save also failed; source retained " + fallbackError.getClass().getSimpleName()); }
             }
             return null;
         }
@@ -778,7 +778,7 @@ public final class MusicFolder {
             SettingsKit.header(column, "Downloads");
             if (chosen == null) { folderRow(context, column); }
             moveRow(context, column);
-            if (chosen == null) { SettingsKit.footer(column, "Files stay on your phone after Spotishit is uninstalled."); }
+            if (chosen == null) { SettingsKit.footer(column, "Files stay on your phone after Cutiepy is uninstalled."); }
         });
     }
 
@@ -789,7 +789,7 @@ public final class MusicFolder {
             EditText input = new EditText(context);
             Haptics.follow(input);
             input.setSingleLine(true);
-            input.setText(preferences(context).getString("folder", "Spotishit"));
+            input.setText(preferences(context).getString("folder", "Cutiepy"));
             input.setSelectAllOnFocus(true);
             AlertDialog dialog = Lang.positive(AppAlert.form(context, "Folder inside Music", input), "Save", null).create();
             dialog.setOnShowListener(ignored -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(view -> {

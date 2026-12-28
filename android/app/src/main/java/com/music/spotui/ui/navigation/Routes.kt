@@ -59,7 +59,7 @@ sealed class Routes(
     object Servers : Routes(0, "Your servers", "servers")
     object Previews : Routes(0, "Previews", "previews")
     object Extensions : Routes(0, "Extensions", "extensions")
-    object TvCompanion : Routes(0, "Spotishit TV", "tv_companion")
+    object TvCompanion : Routes(0, "Cutiepy TV", "tv_companion")
 }
 
 /** Builds a Spotishit TV companion route, optionally carrying a scanned `spotishit://tv-pair` URI. */

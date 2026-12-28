@@ -95,7 +95,7 @@ public final class LanguagePicker {
         AppAlert.confirm(
                 c,
                 language[1],
-                "Spotishit restarts to switch language. Your music stops for a moment.",
+                "Cutiepy restarts to switch language. Your music stops for a moment.",
                 "Restart",
                 () -> Lang.choose(c, language[0], true));
     }
@@ -202,7 +202,7 @@ public final class LanguagePicker {
                 PlaybackSettingsUi.text(activity, "Choose your language", 26, 2, titleColor),
                 below(18));
         String explanation =
-                "Spotishit and the music it shows from Spotify will use this language. You can change it any time in Settings.";
+                "Cutiepy and the music it shows from Spotify will use this language. You can change it any time in Settings.";
         int explanationColor = ThemeStore.map(PlaybackSetupUi.MUTED);
         header.addView(
                 PlaybackSettingsUi.text(activity, explanation, 15, 0, explanationColor),

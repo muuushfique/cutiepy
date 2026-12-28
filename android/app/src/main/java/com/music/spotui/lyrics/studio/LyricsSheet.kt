@@ -912,7 +912,7 @@ private fun CatalogSettings(state: StudioUiState, actions: StudioActions) {
     SheetGroup {
         val status = when {
             state.catalogNote.isNotEmpty() -> state.catalogNote
-            state.config.catalogShared -> Lang.t("Using Spotishit's client key.")
+            state.config.catalogShared -> Lang.t("Using Cutiepy's client key.")
             state.config.catalogConfigured -> Lang.t("Using your client key.")
             else -> Lang.t("Public lyric sources are available without a client key.")
         }

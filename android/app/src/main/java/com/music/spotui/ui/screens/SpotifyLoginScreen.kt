@@ -175,7 +175,7 @@ private fun showHomeLaunchOverlay(activity: Activity) {
         LinearLayout.LayoutParams(dp(116), dp(116)).apply { gravity = android.view.Gravity.CENTER_HORIZONTAL },
     )
     val title = TextView(activity).apply {
-        Lang.setText(this, "Spotishit")
+        Lang.setText(this, "Cutiepy")
         setTextColor(AndroidColor.WHITE)
         textSize = 30f
         gravity = android.view.Gravity.CENTER

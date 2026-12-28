@@ -131,7 +131,7 @@ public final class ThemeFiles extends FilePage {
                 int[] colors = ThemeStore.fromFile(text(in), name);
                 return () -> opened(name[0], colors);
             } catch (Throwable error) {
-                return () -> tell("Not a Spotishit theme");
+                return () -> tell("Not a Cutiepy theme");
             }
         });
     }

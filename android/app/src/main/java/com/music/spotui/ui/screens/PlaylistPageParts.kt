@@ -213,9 +213,9 @@ internal fun PlaylistOwnerLine(
 internal fun ownerText(ownerName: String?, madeForYou: Boolean, others: Int): String = when {
     madeForYou -> Lang.t("Made for you")
     ownerName == null -> " "
-    others == 1 -> Lang.format("{} and 1 other", ownerName.ifBlank { "Spotishit" })
-    others > 1 -> Lang.format("{} and {} others", ownerName.ifBlank { "Spotishit" }, others)
-    else -> ownerName.ifBlank { "Spotishit" }
+    others == 1 -> Lang.format("{} and 1 other", ownerName.ifBlank { "Cutiepy" })
+    others > 1 -> Lang.format("{} and {} others", ownerName.ifBlank { "Cutiepy" }, others)
+    else -> ownerName.ifBlank { "Cutiepy" }
 }
 
 /** A round profile picture, or the first letter of [name] on the accent colour when there is none. */
@@ -688,7 +688,7 @@ internal fun PlaylistPeopleSheet(
                 ) {
                     OwnerPicture(person.image, person.name, 48.dp)
                     Column(Modifier.padding(start = 14.dp)) {
-                        Text(Lang.name(person.name.ifBlank { "Spotishit" }), color = ZiroTextPrimary, fontSize = 16.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(Lang.name(person.name.ifBlank { "Cutiepy" }), color = ZiroTextPrimary, fontSize = 16.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         val count = if (person.songs == 1) Lang.t("1 song") else Lang.format("{} songs", person.songs)
                         Text(
                             if (person.owner) Lang.t("Owner") + " • " + count else count,
