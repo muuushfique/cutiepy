@@ -11,7 +11,7 @@
 -->
 <resources>
     <!-- The names of the app's windows, which Android shows in app choosers and screen readers speak. -->
-    <string name="label_open_link">Open in Spotishit</string>
+    <string name="label_open_link">Open in Cutiepy</string>
     <string name="label_extensions">Extensions</string>
     <string name="label_accounts">Spotify accounts</string>
     <string name="label_music_video">Music video</string>

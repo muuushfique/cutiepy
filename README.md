@@ -2,9 +2,9 @@
 
 <img src="docs/assets/logo.png" width="128" alt="Spotishit logo">
 
-# Spotishit
+# Cutiepy
 
-**An open music player framework for Android phones and Android TV.**
+**An open music player framework for Android phones and Android TV** *(rebranded fork of [Spotishit](https://github.com/obeliskbots/spotishit), licensed under AGPL-3.0 — see `LICENSE` and `NOTICE.md`)*.
 
 A modern Jetpack Compose interface, a gapless playback engine, a studio-grade audio pipeline,
 word-synced lyrics and a sandboxed extension host, all in one open-source app.
