@@ -46,13 +46,13 @@ object LockGlow {
     internal const val KEY_SAVING = "saving"
 
     /** Main process to wallpaper: the playback position or play state changed. */
-    const val ACTION_STATE = "com.music.spotishit.lockglow.STATE"
+    const val ACTION_STATE = "com.music.cutiepy.lockglow.STATE"
 
     /** Main process to wallpaper: the song file, the pictures or the settings changed. */
-    const val ACTION_CONFIG = "com.music.spotishit.lockglow.CONFIG"
+    const val ACTION_CONFIG = "com.music.cutiepy.lockglow.CONFIG"
 
     /** Wallpaper to main process: send the current state again. */
-    const val ACTION_PULL = "com.music.spotishit.lockglow.PULL"
+    const val ACTION_PULL = "com.music.cutiepy.lockglow.PULL"
 
     const val EXTRA_PLAYING = "playing"
     const val EXTRA_POSITION = "position"

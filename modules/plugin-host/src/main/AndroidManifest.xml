@@ -19,11 +19,11 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <permission
-        android:name="com.music.spotishit.permission.PLUGIN"
+        android:name="${applicationId}.permission.PLUGIN"
         android:protectionLevel="normal" />
 
     <permission
-        android:name="com.music.spotishit.permission.PLUGIN_DANGEROUS"
+        android:name="${applicationId}.permission.PLUGIN_DANGEROUS"
         android:protectionLevel="normal" />
 
     <queries>

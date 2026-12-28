@@ -31,10 +31,10 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.music.spotishit"
+        applicationId = "com.music.cutiepy"
         minSdk = 30
         targetSdk = 34
-        versionCode = 15
+        versionCode = 16
         versionName = rootProject.file("app/src/main/assets/spotishit-release").readText().trim()
     }
 

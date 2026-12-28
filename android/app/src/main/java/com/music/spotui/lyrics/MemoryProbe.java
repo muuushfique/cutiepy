@@ -44,7 +44,7 @@ import java.util.Set;
  * value in "arg". The answer goes to the log; longer ones go into a file in the app's external folder.
  */
 public final class MemoryProbe {
-    public static final String ACTION = "com.music.spotishit.MEMORY_PROBE";
+    public static final String ACTION = "com.music.cutiepy.MEMORY_PROBE";
 
     /** Only the shell and the system hold this permission. */
     private static final String SENDER_PERMISSION = "android.permission.DUMP";

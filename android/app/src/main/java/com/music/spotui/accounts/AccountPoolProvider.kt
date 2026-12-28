@@ -56,7 +56,7 @@ class AccountPoolProvider : ContentProvider() {
     override fun delete(uri: Uri, where: String?, args: Array<out String>?): Int = throw UnsupportedOperationException()
 
     companion object {
-        val URI: Uri = Uri.parse("content://com.music.spotishit.accountpool")
+        val URI: Uri = Uri.parse("content://com.music.cutiepy.accountpool")
         const val METHOD_ADD = "add"
         const val EXTRA_TICKET = "ticket"
         const val EXTRA_SP_DC = "sp_dc"

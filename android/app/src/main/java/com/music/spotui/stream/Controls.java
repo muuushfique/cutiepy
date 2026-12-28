@@ -55,7 +55,7 @@ import org.json.JSONArray;
  */
 public final class Controls {
     /** Stands before an action's id in the name of its media session command. */
-    private static final String PREFIX = "com.music.spotishit.DO_";
+    private static final String PREFIX = "com.music.cutiepy.DO_";
 
     private static final String NONE = "none";
     private static final String NEXT = "next";

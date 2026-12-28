@@ -76,12 +76,12 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        // Shipped identity: the release installs over com.music.spotishit and keeps its data.
+        // Separate package identity so Cutiepy installs alongside Spotishit.
         // The code namespace above stays com.music.spotui.
-        applicationId = "com.music.spotishit"
+        applicationId = "com.music.cutiepy"
         minSdk = 26
         targetSdk = 34
-        versionCode = 15
+        versionCode = 16
         // The release number, as shown in Settings and in the names of the published APKs.
         versionName = file("src/main/assets/spotishit-release").readText().trim()
         buildConfigField("String", "SPICY_LYRICS_CLIENT_KEY", "\"$spicyLyricsClientKey\"")

@@ -192,13 +192,13 @@ class CarLink(context: Context) {
 
     companion object {
         /** Connection hint that marks the car screens' media browser. */
-        const val HINT = "com.music.spotishit.CAR_APP"
+        const val HINT = "com.music.cutiepy.CAR_APP"
 
         /**
          * Session command the car screens send to get the session's platform token, which the
          * session returns under [TOKEN_KEY]. Only the car screens' browser may send it.
          */
-        const val ACTION_TOKEN = "com.music.spotishit.CAR_TOKEN"
+        const val ACTION_TOKEN = "com.music.cutiepy.CAR_TOKEN"
         const val TOKEN_KEY = "token"
 
         private const val TAG = "SpotishitCar"

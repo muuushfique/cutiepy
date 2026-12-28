@@ -183,8 +183,8 @@ class PlaybackServiceMediaSessionTest {
                 assertFalse("Custom button must not claim SLOT_FORWARD", CommandButton.SLOT_FORWARD in slots)
             }
             val customActions = prefs.mapNotNull { it.sessionCommand?.customAction }.toSet()
-            assertTrue("Shuffle custom action must be exposed", "com.music.spotishit.SHUFFLE" in customActions)
-            assertTrue("Like custom action must be exposed", "com.music.spotishit.LIKE" in customActions)
+            assertTrue("Shuffle custom action must be exposed", "com.music.cutiepy.SHUFFLE" in customActions)
+            assertTrue("Like custom action must be exposed", "com.music.cutiepy.LIKE" in customActions)
 
             // Verify platform MediaController (used by Wear OS Media Controls and Bluetooth AVRCP).
             val platformToken = extractPlatformToken()
@@ -214,8 +214,8 @@ class PlaybackServiceMediaSessionTest {
                 (actions and PlaybackState.ACTION_FAST_FORWARD) != 0L,
             )
             val platformCustomActions = playbackState.customActions.map { it.action }.toSet()
-            assertTrue("Platform custom actions must expose Shuffle", "com.music.spotishit.SHUFFLE" in platformCustomActions)
-            assertTrue("Platform custom actions must expose Like", "com.music.spotishit.LIKE" in platformCustomActions)
+            assertTrue("Platform custom actions must expose Shuffle", "com.music.cutiepy.SHUFFLE" in platformCustomActions)
+            assertTrue("Platform custom actions must expose Like", "com.music.cutiepy.LIKE" in platformCustomActions)
 
             val playbackInfo = platformController.playbackInfo
             assertEquals(
@@ -271,7 +271,7 @@ class PlaybackServiceMediaSessionTest {
 
             // Dispatch Shuffle custom action and verify it completes with RESULT_SUCCESS.
             val shuffleResult = runOnMainBlocking(mainHandler) {
-                controller.sendCustomCommand(SessionCommand("com.music.spotishit.SHUFFLE", Bundle.EMPTY), Bundle.EMPTY)
+                controller.sendCustomCommand(SessionCommand("com.music.cutiepy.SHUFFLE", Bundle.EMPTY), Bundle.EMPTY)
             }.get(5, TimeUnit.SECONDS)
             assertEquals(0, shuffleResult.resultCode)
         } finally {

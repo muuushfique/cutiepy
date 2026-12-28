@@ -47,7 +47,7 @@ import org.json.JSONObject;
  * descriptors and access flags.
  */
 public final class PlaybackAccounts {
-    static final Uri URI = Uri.parse("content://com.music.spotishit.playbackaccounts");
+    static final Uri URI = Uri.parse("content://com.music.cutiepy.playbackaccounts");
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static volatile Context application;
     private static volatile State state;

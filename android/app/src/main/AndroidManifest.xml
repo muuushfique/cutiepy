@@ -351,7 +351,7 @@
 
         <provider
             android:name="com.music.spotui.accounts.AccountPoolProvider"
-            android:authorities="com.music.spotishit.accountpool"
+            android:authorities="${applicationId}.accountpool"
             android:exported="false"
             android:grantUriPermissions="false" />
 
@@ -359,7 +359,7 @@
              screen signs in, and the service refreshes it, all in a separate process. -->
         <provider
             android:name="com.music.spotui.stream.PlaybackAccountProvider"
-            android:authorities="com.music.spotishit.playbackaccounts"
+            android:authorities="${applicationId}.playbackaccounts"
             android:exported="false"
             android:grantUriPermissions="false" />
 
@@ -570,7 +570,7 @@
             android:exported="true"
             android:excludeFromRecents="true"
             android:noHistory="true"
-            android:taskAffinity="com.music.spotishit.widgetstudio"
+            android:taskAffinity="${applicationId}.widgetstudio"
             android:theme="@android:style/Theme.DeviceDefault.Wallpaper.NoTitleBar">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />

@@ -112,9 +112,9 @@ object WearBridge {
 
     // The playback session's custom commands for like, shuffle and repeat (the values of
     // SessionButtons.ACTION_LIKE, ACTION_SHUFFLE and ACTION_REPEAT), as the media notification sends them.
-    private const val ACTION_LIKE = "com.music.spotishit.LIKE"
-    private const val ACTION_SHUFFLE = "com.music.spotishit.SHUFFLE"
-    private const val ACTION_REPEAT = "com.music.spotishit.REPEAT"
+    private const val ACTION_LIKE = "com.music.cutiepy.LIKE"
+    private const val ACTION_SHUFFLE = "com.music.cutiepy.SHUFFLE"
+    private const val ACTION_REPEAT = "com.music.cutiepy.REPEAT"
 
     private lateinit var app: Application
     private val main = Handler(Looper.getMainLooper())

@@ -31,15 +31,15 @@ import com.music.spotui.ui.components.SaveSheet
 /** Builds the session's own buttons and names the commands they send. */
 @OptIn(UnstableApi::class)
 internal object SessionButtons {
-    const val ACTION_LIKE = "com.music.spotishit.LIKE"
-    const val ACTION_SHUFFLE = "com.music.spotishit.SHUFFLE"
-    const val ACTION_SMART_SHUFFLE = "com.music.spotishit.SMART_SHUFFLE"
+    const val ACTION_LIKE = "com.music.cutiepy.LIKE"
+    const val ACTION_SHUFFLE = "com.music.cutiepy.SHUFFLE"
+    const val ACTION_SMART_SHUFFLE = "com.music.cutiepy.SMART_SHUFFLE"
     /** Car button: steps Repeat through off, list and track. */
-    const val ACTION_REPEAT = "com.music.spotishit.REPEAT"
+    const val ACTION_REPEAT = "com.music.cutiepy.REPEAT"
     /** Car button: starts a song radio station after the current song. */
-    const val ACTION_RADIO = "com.music.spotishit.RADIO"
+    const val ACTION_RADIO = "com.music.cutiepy.RADIO"
     /** Car button: steps Shuffle through off, shuffle and Smart Shuffle. */
-    const val ACTION_CAR_SHUFFLE = "com.music.spotishit.CAR_SHUFFLE"
+    const val ACTION_CAR_SHUFFLE = "com.music.cutiepy.CAR_SHUFFLE"
 
     /** The like and shuffle actions shown on the notification, lock screen and connected watches. */
     fun phone(context: Context, song: SongsModel?, liked: Boolean): List<CommandButton> {
