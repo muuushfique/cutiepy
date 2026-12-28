@@ -61,14 +61,44 @@ jobs:
           }
           EOF
 
+      - name: Configure swap and CI Gradle memory limits
+        run: |
+          free -h
+          df -h
+          SWAP_DIR="/"
+          if [ -d /mnt ] && [ "$(df -BG --output=avail /mnt | tail -1 | tr -dc '0-9')" -ge 10 ]; then
+            SWAP_DIR="/mnt"
+          fi
+          sudo fallocate -l 6G "${SWAP_DIR}/ci_swapfile"
+          sudo chmod 600 "${SWAP_DIR}/ci_swapfile"
+          sudo mkswap "${SWAP_DIR}/ci_swapfile"
+          sudo swapon "${SWAP_DIR}/ci_swapfile"
+          free -h
+          mkdir -p ~/.gradle
+          cat << 'EOF' > ~/.gradle/gradle.properties
+          org.gradle.jvmargs=-Xmx5g -XX:MaxMetaspaceSize=1g -XX:+UseG1GC -Dfile.encoding=UTF-8
+          kotlin.daemon.jvmargs=-Xmx2560m -XX:+UseG1GC
+          org.gradle.parallel=false
+          org.gradle.workers.max=2
+          org.gradle.configuration-cache=false
+          EOF
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build Cutiepy Mobile Release APKs
         working-directory: android
         env:
-          GRADLE_OPTS: "-Xmx4g -XX:MaxMetaspaceSize=1g"
-        run: ./gradlew :app:assembleMobileRelease --no-daemon --max-workers=2 --stacktrace
+          GRADLE_OPTS: "-Xmx5g -XX:MaxMetaspaceSize=1g -XX:+UseG1GC"
+        run: |
+          ./gradlew :app:assembleMobileRelease \
+            --no-daemon \
+            --no-configuration-cache \
+            --max-workers=2 \
+            -Dorg.gradle.jvmargs="-Xmx5g -XX:MaxMetaspaceSize=1g -XX:+UseG1GC -Dfile.encoding=UTF-8" \
+            -Dkotlin.daemon.jvmargs="-Xmx2560m -XX:+UseG1GC" \
+            -Dorg.gradle.parallel=false \
+            --stacktrace
 
       - name: Stage Mobile APKs
         run: |
@@ -129,14 +159,44 @@ jobs:
           }
           EOF
 
+      - name: Configure swap and CI Gradle memory limits
+        run: |
+          free -h
+          df -h
+          SWAP_DIR="/"
+          if [ -d /mnt ] && [ "$(df -BG --output=avail /mnt | tail -1 | tr -dc '0-9')" -ge 10 ]; then
+            SWAP_DIR="/mnt"
+          fi
+          sudo fallocate -l 6G "${SWAP_DIR}/ci_swapfile"
+          sudo chmod 600 "${SWAP_DIR}/ci_swapfile"
+          sudo mkswap "${SWAP_DIR}/ci_swapfile"
+          sudo swapon "${SWAP_DIR}/ci_swapfile"
+          free -h
+          mkdir -p ~/.gradle
+          cat << 'EOF' > ~/.gradle/gradle.properties
+          org.gradle.jvmargs=-Xmx5g -XX:MaxMetaspaceSize=1g -XX:+UseG1GC -Dfile.encoding=UTF-8
+          kotlin.daemon.jvmargs=-Xmx2560m -XX:+UseG1GC
+          org.gradle.parallel=false
+          org.gradle.workers.max=2
+          org.gradle.configuration-cache=false
+          EOF
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build Cutiepy TV Release APKs
         working-directory: android
         env:
-          GRADLE_OPTS: "-Xmx4g -XX:MaxMetaspaceSize=1g"
-        run: ./gradlew :app:assembleTvRelease --no-daemon --max-workers=2 --stacktrace
+          GRADLE_OPTS: "-Xmx5g -XX:MaxMetaspaceSize=1g -XX:+UseG1GC"
+        run: |
+          ./gradlew :app:assembleTvRelease \
+            --no-daemon \
+            --no-configuration-cache \
+            --max-workers=2 \
+            -Dorg.gradle.jvmargs="-Xmx5g -XX:MaxMetaspaceSize=1g -XX:+UseG1GC -Dfile.encoding=UTF-8" \
+            -Dkotlin.daemon.jvmargs="-Xmx2560m -XX:+UseG1GC" \
+            -Dorg.gradle.parallel=false \
+            --stacktrace
 
       - name: Stage TV APKs
         run: |
