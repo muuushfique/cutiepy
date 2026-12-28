@@ -15,8 +15,8 @@ permissions:
   contents: write
 
 jobs:
-  build-and-release:
-    name: Build Cutiepy APKs & Publish Release
+  build-mobile:
+    name: Build Cutiepy Mobile APKs
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -64,17 +64,112 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build Cutiepy Mobile & TV Release APKs
+      - name: Build Cutiepy Mobile Release APKs
         working-directory: android
-        run: ./gradlew :app:assembleMobileRelease :app:assembleTvRelease --stacktrace
+        env:
+          GRADLE_OPTS: "-Xmx4g -XX:MaxMetaspaceSize=1g"
+        run: ./gradlew :app:assembleMobileRelease --no-daemon --max-workers=2 --stacktrace
 
-      - name: Stage Cutiepy Release APKs
+      - name: Stage Mobile APKs
         run: |
-          mkdir -p dist
-          cp android/app/build/outputs/apk/mobile/release/app-mobile-arm64-v8a-release.apk dist/Cutiepy-Android-arm64.apk
-          cp android/app/build/outputs/apk/mobile/release/app-mobile-armeabi-v7a-release.apk dist/Cutiepy-Android-arm32.apk
-          cp android/app/build/outputs/apk/tv/release/app-tv-arm64-v8a-release.apk dist/Cutiepy-TV-arm64.apk
-          cp android/app/build/outputs/apk/tv/release/app-tv-armeabi-v7a-release.apk dist/Cutiepy-TV-arm32.apk
+          mkdir -p dist/mobile
+          cp android/app/build/outputs/apk/mobile/release/app-mobile-arm64-v8a-release.apk dist/mobile/Cutiepy-Android-arm64.apk
+          cp android/app/build/outputs/apk/mobile/release/app-mobile-armeabi-v7a-release.apk dist/mobile/Cutiepy-Android-arm32.apk
+          ls -lh dist/mobile
+
+      - name: Upload Mobile APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: cutiepy-mobile
+          path: dist/mobile/*.apk
+
+  build-tv:
+    name: Build Cutiepy TV APKs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Configure Gradle Maven Central mirror
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat << 'EOF' > ~/.gradle/init.d/maven-mirror.gradle
+          def mirrorUrl = 'https://maven-central.storage-download.googleapis.com/maven2'
+          def redirectMavenCentral = { RepositoryHandler repos ->
+              repos.all { ArtifactRepository repo ->
+                  if (repo instanceof MavenArtifactRepository) {
+                      def url = repo.url.toString()
+                      if (url.startsWith('https://repo.maven.apache.org/maven2') ||
+                          url.startsWith('https://repo1.maven.org/maven2')) {
+                          repo.setUrl(mirrorUrl)
+                      }
+                  }
+              }
+          }
+
+          gradle.beforeSettings { settings ->
+              settings.pluginManagement.repositories {
+                  maven { url = mirrorUrl }
+                  google()
+                  gradlePluginPortal()
+              }
+              redirectMavenCentral(settings.pluginManagement.repositories)
+              redirectMavenCentral(settings.dependencyResolutionManagement.repositories)
+          }
+
+          gradle.allprojects { proj ->
+              redirectMavenCentral(proj.buildscript.repositories)
+              redirectMavenCentral(proj.repositories)
+          }
+          EOF
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Cutiepy TV Release APKs
+        working-directory: android
+        env:
+          GRADLE_OPTS: "-Xmx4g -XX:MaxMetaspaceSize=1g"
+        run: ./gradlew :app:assembleTvRelease --no-daemon --max-workers=2 --stacktrace
+
+      - name: Stage TV APKs
+        run: |
+          mkdir -p dist/tv
+          cp android/app/build/outputs/apk/tv/release/app-tv-arm64-v8a-release.apk dist/tv/Cutiepy-TV-arm64.apk
+          cp android/app/build/outputs/apk/tv/release/app-tv-armeabi-v7a-release.apk dist/tv/Cutiepy-TV-arm32.apk
+          ls -lh dist/tv
+
+      - name: Upload TV APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: cutiepy-tv
+          path: dist/tv/*.apk
+
+  publish-release:
+    name: Publish Cutiepy GitHub Release
+    needs: [build-mobile, build-tv]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Mobile APKs
+        uses: actions/download-artifact@v4
+        with:
+          name: cutiepy-mobile
+          path: dist
+
+      - name: Download TV APKs
+        uses: actions/download-artifact@v4
+        with:
+          name: cutiepy-tv
+          path: dist
+
+      - name: Generate SHA-256 Checksums
+        run: |
           cd dist
           sha256sum Cutiepy-*.apk > SHA256SUMS.txt
           ls -lh
